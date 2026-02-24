@@ -1,0 +1,9 @@
+workflow-aggregator
+pipeline-stage-view
+git
+github
+blueocean
+docker-workflow
+credentials
+plain-credentials
+ws-cleanup

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout</title>
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --card-bg: #ffffff;
+        --border: #d7dce5;
+        --text: #17212f;
+        --muted: #5e6b7a;
+        --primary: #2f6fed;
+        --primary-hover: #245bd0;
+        --primary-disabled: #aebddd;
+        --error-bg: #fde9ec;
+        --error-text: #8a1d32;
+        --success-bg: #e8f7ef;
+        --success-text: #165a34;
+      }
+
+      body {
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        display: grid;
+        place-items: center;
+      }
+
+      .checkout-card {
+        width: min(560px, calc(100vw - 2rem));
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        box-shadow: 0 8px 24px rgba(20, 38, 63, 0.08);
+        padding: 1.25rem 1.25rem 1rem;
+      }
+
+      h1 {
+        margin: 0 0 1rem;
+        font-size: 1.25rem;
+      }
+
+      .hint {
+        margin: 0 0 1rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .row {
+        margin-bottom: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      label {
+        display: inline-flex;
+        width: 110px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      input {
+        flex: 1;
+        padding: 0.52rem 0.6rem;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 0.95rem;
+        transition: box-shadow 120ms ease, border-color 120ms ease;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.18);
+      }
+
+      button {
+        border: 0;
+        border-radius: 8px;
+        padding: 0.55rem 0.8rem;
+        font-weight: 600;
+        font-size: 0.9rem;
+        background: var(--primary);
+        color: #fff;
+        cursor: pointer;
+        transition: background-color 120ms ease, transform 80ms ease;
+      }
+
+      button:hover:enabled {
+        background: var(--primary-hover);
+      }
+
+      button:active:enabled {
+        transform: translateY(1px);
+      }
+
+      button:disabled {
+        background: var(--primary-disabled);
+        cursor: not-allowed;
+      }
+
+      .total-row {
+        justify-content: space-between;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 0.8rem 0;
+      }
+
+      .total-label {
+        color: var(--muted);
+      }
+
+      .total-value {
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
+
+      .action-row {
+        justify-content: flex-end;
+      }
+
+      .message {
+        min-height: 1.25rem;
+        border-radius: 8px;
+        padding: 0.55rem 0.65rem;
+        font-size: 0.9rem;
+      }
+
+      .message:empty {
+        padding: 0;
+      }
+
+      .message.error {
+        background: var(--error-bg);
+        color: var(--error-text);
+      }
+
+      .message.success {
+        background: var(--success-bg);
+        color: var(--success-text);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="checkout-card">
+      <h1>Checkout</h1>
+      <p class="hint">Enter your email, apply a coupon, then place your order.</p>
+
+      <div class="row">
+        <label for="email">Email</label>
+        <input id="email" data-testid="email" type="email" placeholder="user@example.com" />
+      </div>
+
+      <div class="row">
+        <label for="coupon">Coupon</label>
+        <input id="coupon" data-testid="coupon" type="text" placeholder="SAVE10" />
+        <button data-testid="apply-coupon" type="button">Apply coupon</button>
+      </div>
+
+      <div class="row total-row">
+        <span class="total-label">Total</span>
+        <strong class="total-value">$<span data-testid="total">100.00</span></strong>
+      </div>
+
+      <div class="row action-row">
+        <button data-testid="place-order" type="button" disabled>Place order</button>
+      </div>
+
+      <div class="message" data-testid="message" aria-live="polite"></div>
+
+      <div class="row" style="justify-content: space-between; margin-top: 1rem;">
+        <span class="hint" style="margin: 0;">Need a complex pricing scenario?</span>
+        <a href="/quote.html" data-testid="quote-page-link">Open quote calculator</a>
+      </div>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
