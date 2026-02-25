@@ -9,6 +9,7 @@ const couponInput = document.querySelector('[data-testid="coupon"]');
 const applyCouponButton = document.querySelector('[data-testid="apply-coupon"]');
 const totalLabel = document.querySelector('[data-testid="total"]');
 const placeOrderButton = document.querySelector('[data-testid="place-order"]');
+const goConfirmationButton = document.querySelector('[data-testid="go-confirmation"]');
 const messageArea = document.querySelector('[data-testid="message"]');
 
 function isValidEmail(email) {
@@ -25,7 +26,9 @@ function renderTotal() {
 }
 
 emailInput.addEventListener("input", () => {
-  placeOrderButton.disabled = !isValidEmail(emailInput.value.trim());
+  const validEmail = isValidEmail(emailInput.value.trim());
+  placeOrderButton.disabled = !validEmail;
+  goConfirmationButton.disabled = !validEmail;
 });
 
 applyCouponButton.addEventListener("click", async () => {
@@ -70,6 +73,13 @@ placeOrderButton.addEventListener("click", async () => {
 
     if (response.ok) {
       setMessage(`Order placed: ${payload.orderId}`, "success");
+      setTimeout(() => {
+        const params = new URLSearchParams({
+          orderId: String(payload.orderId),
+          total: state.total.toFixed(2)
+        });
+        window.location.href = `/confirmation.html?${params.toString()}`;
+      }, 150);
       return;
     }
 
@@ -77,6 +87,14 @@ placeOrderButton.addEventListener("click", async () => {
   } catch (_err) {
     setMessage("Checkout service unavailable", "error");
   }
+});
+
+goConfirmationButton.addEventListener("click", () => {
+  const params = new URLSearchParams({
+    orderId: "ORD-DRAFT",
+    total: state.total.toFixed(2)
+  });
+  window.location.href = `/confirmation.html?${params.toString()}`;
 });
 
 renderTotal();

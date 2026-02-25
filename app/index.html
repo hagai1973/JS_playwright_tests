@@ -24,7 +24,10 @@
         font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
         margin: 0;
         min-height: 100vh;
-        background: var(--bg);
+        background:
+          radial-gradient(1200px 500px at 20% -10%, rgba(47, 111, 237, 0.13), transparent 50%),
+          radial-gradient(900px 400px at 90% 110%, rgba(22, 90, 52, 0.09), transparent 45%),
+          var(--bg);
         color: var(--text);
         display: grid;
         place-items: center;
@@ -32,10 +35,12 @@
 
       .checkout-card {
         width: min(560px, calc(100vw - 2rem));
-        background: var(--card-bg);
+        background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
         border: 1px solid var(--border);
         border-radius: 14px;
-        box-shadow: 0 8px 24px rgba(20, 38, 63, 0.08);
+        box-shadow:
+          0 16px 34px rgba(20, 38, 63, 0.11),
+          0 2px 6px rgba(20, 38, 63, 0.05);
         padding: 1.25rem 1.25rem 1rem;
       }
 
@@ -91,6 +96,15 @@
         transition: background-color 120ms ease, transform 80ms ease;
       }
 
+      .secondary {
+        background: #e8eefc;
+        color: #1f3f7a;
+      }
+
+      .secondary:hover:enabled {
+        background: #dbe6fb;
+      }
+
       button:hover:enabled {
         background: var(--primary-hover);
       }
@@ -108,6 +122,8 @@
         justify-content: space-between;
         border-top: 1px solid var(--border);
         border-bottom: 1px solid var(--border);
+        background: #f9fbff;
+        border-radius: 10px;
         padding: 0.8rem 0;
       }
 
@@ -122,6 +138,7 @@
 
       .action-row {
         justify-content: flex-end;
+        flex-wrap: wrap;
       }
 
       .message {
@@ -168,15 +185,15 @@
       </div>
 
       <div class="row action-row">
+        <button class="secondary" data-testid="go-confirmation" type="button" disabled>Go to confirmation</button>
         <button data-testid="place-order" type="button" disabled>Place order</button>
       </div>
 
       <div class="message" data-testid="message" aria-live="polite"></div>
 
-      <div class="row" style="justify-content: space-between; margin-top: 1rem;">
-        <span class="hint" style="margin: 0;">Need a complex pricing scenario?</span>
-        <a href="/quote.html" data-testid="quote-page-link">Open quote calculator</a>
-      </div>
+      <p class="hint" style="margin-top: 1rem;">
+        After a successful order, you are redirected to the confirmation and delivery step.
+      </p>
     </main>
 
     <script src="/app.js"></script>

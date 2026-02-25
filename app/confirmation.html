@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Confirmation</title>
+    <style>
+      body {
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+        margin: 0;
+        background:
+          radial-gradient(900px 450px at 10% -10%, rgba(47, 111, 237, 0.12), transparent 50%),
+          radial-gradient(1000px 450px at 95% 120%, rgba(8, 129, 120, 0.08), transparent 42%),
+          #f5f7fb;
+        color: #17212f;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+      }
+      .card {
+        width: min(640px, calc(100vw - 2rem));
+        background: linear-gradient(180deg, #ffffff 0%, #fafcff 100%);
+        border: 1px solid #d7dce5;
+        border-radius: 14px;
+        box-shadow:
+          0 18px 40px rgba(20, 38, 63, 0.12),
+          0 2px 5px rgba(20, 38, 63, 0.05);
+        padding: 1.25rem;
+      }
+      h1 {
+        margin: 0 0 0.5rem;
+      }
+      .sub {
+        color: #5e6b7a;
+        margin: 0 0 1rem;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.8rem;
+        margin-bottom: 0.8rem;
+      }
+      .panel {
+        padding: 0.9rem;
+        border: 1px solid #d7dce5;
+        border-radius: 10px;
+        background: #f8fbff;
+      }
+      .controls {
+        margin-top: 1rem;
+        border-top: 1px solid #d7dce5;
+        padding-top: 1rem;
+      }
+      select,
+      button {
+        padding: 0.5rem 0.6rem;
+        border-radius: 8px;
+      }
+      select {
+        border: 1px solid #d7dce5;
+      }
+      button {
+        border: 0;
+        background: #2f6fed;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 120ms ease, transform 80ms ease;
+      }
+      button:hover {
+        background: #255bd0;
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      .secondary {
+        background: #e8eefc;
+        color: #1f3f7a;
+      }
+      .secondary:hover {
+        background: #dbe6fb;
+      }
+      .warning {
+        margin-top: 0.8rem;
+        border-radius: 8px;
+        padding: 0.55rem 0.7rem;
+        background: #fff4e5;
+        color: #8a5200;
+        display: none;
+      }
+      .warning.show {
+        display: block;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>Order Confirmation</h1>
+      <p class="sub">Review delivery options as the next step after checkout.</p>
+
+      <section class="panel">
+        <div class="row">
+          <strong>Order ID</strong>
+          <span class="mono" data-testid="c-order-id">-</span>
+        </div>
+        <div class="row">
+          <strong>Base total</strong>
+          <span class="mono">$<span data-testid="c-base-total">0.00</span></span>
+        </div>
+      </section>
+
+      <section class="controls">
+        <div class="row">
+          <label for="delivery-method">Delivery</label>
+          <select id="delivery-method" data-testid="c-delivery-method">
+            <option value="standard">Standard (5 days)</option>
+            <option value="express">Express (2 days)</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="insured">Package protection</label>
+          <select id="insured" data-testid="c-insured">
+            <option value="false">No</option>
+            <option value="true">Yes (+$5)</option>
+          </select>
+        </div>
+        <div class="row">
+          <button type="button" data-testid="c-calculate-delivery">Calculate delivery</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="row">
+          <span>Estimated delivery</span>
+          <strong class="mono" data-testid="c-eta-days">-</strong>
+        </div>
+        <div class="row">
+          <span>Risk level</span>
+          <strong class="mono" data-testid="c-risk-level">-</strong>
+        </div>
+        <div class="row">
+          <span>Final total</span>
+          <strong class="mono">$<span data-testid="c-final-total">0.00</span></strong>
+        </div>
+      </section>
+
+      <div class="warning" data-testid="c-warning">Delivery estimate could not be loaded.</div>
+
+      <div class="row" style="margin-top: 0.9rem;">
+        <a href="/" data-testid="c-back-to-checkout">Back to checkout</a>
+        <button class="secondary" type="button" data-testid="c-go-final">Proceed to final stage</button>
+      </div>
+    </main>
+
+    <script src="/confirmation.js"></script>
+  </body>
+</html>

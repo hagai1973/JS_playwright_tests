@@ -3,10 +3,10 @@ import { gotoCheckout } from "./support/testHelpers";
 
 test("applies coupon and updates total", async ({ page }) => {
   await gotoCheckout(page);
-  await page.getByTestId("coupon").fill("SAVE10");
-  await page.getByTestId("apply-coupon").click();
+  await page.locator("#coupon").fill("SAVE10");
+  await page.getByRole("button", { name: "Apply coupon" }).click();
 
   await page.waitForTimeout(80);
 
-  await expect(page.getByTestId("total")).toHaveText("90.00");
+  await expect(page.locator(".total-value span")).toHaveText("90.00");
 });

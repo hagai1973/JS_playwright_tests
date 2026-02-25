@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Final Stage</title>
+    <style>
+      body {
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+        margin: 0;
+        background: linear-gradient(180deg, #eef4ff 0%, #f7f9fd 100%);
+        color: #17212f;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+      }
+      .card {
+        width: min(620px, calc(100vw - 2rem));
+        background: #fff;
+        border: 1px solid #d7dce5;
+        border-radius: 14px;
+        box-shadow: 0 16px 34px rgba(20, 38, 63, 0.1);
+        padding: 1.25rem;
+      }
+      h1 {
+        margin: 0 0 0.4rem;
+      }
+      .sub {
+        margin: 0 0 1rem;
+        color: #5e6b7a;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.8rem;
+        margin-bottom: 0.8rem;
+      }
+      .panel {
+        padding: 0.9rem;
+        border: 1px solid #d7dce5;
+        border-radius: 10px;
+        background: #f9fbff;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      button {
+        border: 0;
+        border-radius: 8px;
+        padding: 0.52rem 0.7rem;
+        background: #2f6fed;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .status {
+        margin-top: 0.8rem;
+        border-radius: 8px;
+        padding: 0.55rem 0.65rem;
+        background: #eef3ff;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>Final Stage</h1>
+      <p class="sub">Finalize order processing and confirm the final outcome.</p>
+
+      <section class="panel">
+        <div class="row">
+          <span>Order ID</span>
+          <strong class="mono" data-testid="f-order-id">-</strong>
+        </div>
+        <div class="row">
+          <span>Final total</span>
+          <strong class="mono">$<span data-testid="f-final-total">0.00</span></strong>
+        </div>
+        <div class="row">
+          <span>Risk level</span>
+          <strong class="mono" data-testid="f-risk-level">LOW</strong>
+        </div>
+      </section>
+
+      <div class="row" style="margin-top: 1rem;">
+        <label><input type="checkbox" data-testid="f-confirm-checkbox" /> I confirm delivery details are accurate</label>
+      </div>
+
+      <div class="row">
+        <a href="/confirmation.html" data-testid="f-back-confirmation">Back to confirmation</a>
+        <button type="button" data-testid="f-complete-order">Complete order</button>
+      </div>
+
+      <div class="status" data-testid="f-status">Not submitted</div>
+    </main>
+
+    <script src="/final-stage.js"></script>
+  </body>
+</html>

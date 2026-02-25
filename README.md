@@ -47,27 +47,41 @@ Minimal checkout app at `http://127.0.0.1:3001`
   - initial total is `100.00`
   - place order is disabled until email contains `@` and `.`
   - `SAVE10` should reduce total to `90.00`
+  - user can continue to confirmation without applying a coupon
   - invalid coupon should show an error message
   - successful order returns and displays an `orderId`
   - failed order shows `"Payment failed"`
 
-### Page 2: Quote Calculator (`/quote.html`)
-- Purpose: validate multi-factor pricing and risk logic.
-- Inputs: subtotal, country, shipping method, loyalty tier, coupon code, gift wrap.
+### Page 2: Order Confirmation (`/confirmation.html`)
+- Purpose: represent the next e2e step after checkout with delivery choices.
+- Entry point:
+  - user is redirected after successful checkout with `orderId` and `total` in URL params
+- Inputs:
+  - delivery method (`standard` or `express`)
+  - package protection (`yes` or `no`)
 - Outputs:
-  - client total
-  - server total (`POST /api/quote`)
-  - risk level
-  - client/server mismatch warning
+  - estimated delivery days
+  - delivery risk level
+  - final total after delivery options
 - Output meaning:
-  - client total = browser-side estimate from current form inputs
-  - server total = backend-computed quote (authoritative value)
-  - risk level = backend risk classification for the quote scenario (`LOW` or `HIGH`)
-  - mismatch warning = shown when client and server totals do not match
+  - base total = total from checkout
+  - final total = base total + delivery fees from backend
+  - risk level = backend fulfillment risk (`LOW` or `HIGH`)
 - Expected behavior:
-  - backend quote response is source of truth
-  - high-value express orders can return `HIGH` risk
-  - mismatches should be clearly visible in UI
+  - backend fulfillment response is source of truth
+  - express + protected package can return `HIGH` risk
+  - turning protection off should remove protection fee from final total
+
+### Page 3: Final Stage (`/final-stage.html`)
+- Purpose: finalization step after confirmation.
+- Entry point:
+  - user continues from confirmation page with `orderId`, `finalTotal`, and `riskLevel`
+- Actions:
+  - confirm delivery details
+  - submit final completion request
+- Expected behavior:
+  - finalization response should reflect backend decision (`COMPLETED` or `PENDING_REVIEW`)
+  - high-risk flows may require manual review
 
 ### API requirements
 - `POST /api/coupon`
@@ -76,8 +90,12 @@ Minimal checkout app at `http://127.0.0.1:3001`
 - `POST /api/order`
   - `total <= 90` => `200` `{ orderId: "ORD-123" }`
   - `total > 90` => `500` `{ error: "Payment failed" }`
-- `POST /api/quote`
-  - returns computed `total`, `riskLevel`, and `breakdown`
+- `POST /api/fulfillment`
+  - input: `orderId`, `shippingMethod`, `insured`
+  - returns delivery estimate: `etaDays`, `shippingFee`, `insuranceFee`, `riskLevel`
+- `POST /api/complete`
+  - input: `orderId`, `riskLevel`, `acknowledged`
+  - returns completion status (`COMPLETED` or `PENDING_REVIEW`)
 
 ## Interview Tasks
 

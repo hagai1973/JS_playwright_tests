@@ -32,49 +32,41 @@ app.post("/api/order", (req, res) => {
   return res.status(500).json({ error: "Payment failed" });
 });
 
-app.post("/api/quote", (req, res) => {
-  const subtotal = Number(req.body?.subtotal ?? NaN);
+app.post("/api/fulfillment", (req, res) => {
+  const orderId = String(req.body?.orderId ?? "").trim();
   const shippingMethod = String(req.body?.shippingMethod ?? "standard");
-  const country = String(req.body?.country ?? "US");
-  const loyaltyTier = String(req.body?.loyaltyTier ?? "none");
-  const couponCode = String(req.body?.couponCode ?? "").trim();
-  const giftWrap = Boolean(req.body?.giftWrap);
+  const insured = Boolean(req.body?.insured);
 
-  if (Number.isNaN(subtotal) || subtotal < 0) {
-    return res.status(400).json({ error: "Invalid subtotal" });
+  if (!orderId) {
+    return res.status(400).json({ error: "Missing orderId" });
   }
 
-  const loyaltyDiscountRateByTier: Record<string, number> = {
-    none: 0,
-    silver: 0.05,
-    gold: 0.1
-  };
-  const loyaltyDiscountRate = loyaltyDiscountRateByTier[loyaltyTier] ?? 0;
-  const couponDiscountRate = couponCode === "BULK15" && subtotal >= 200 ? 0.15 : 0;
-  const discountRate = Math.min(0.2, loyaltyDiscountRate + couponDiscountRate);
-
-  const discountedSubtotal = subtotal * (1 - discountRate);
-  const taxRate = country === "EU" ? 0.2 : 0.08;
-  const shippingFee = shippingMethod === "express" ? 18 : discountedSubtotal >= 120 ? 0 : 8;
-  const giftWrapFee = giftWrap ? 5 : 0;
-  const taxAmount = discountedSubtotal * taxRate;
-  const total = Number((discountedSubtotal + taxAmount + shippingFee + giftWrapFee).toFixed(2));
-
-  const riskLevel = shippingMethod === "express" && discountedSubtotal > 250 ? "HIGH" : "LOW";
+  const shippingFee = shippingMethod === "express" ? 15 : 0;
+  const insuranceFee = insured ? 5 : 0;
+  const etaDays = shippingMethod === "express" ? 2 : 5;
+  const riskLevel = shippingMethod === "express" && insured ? "HIGH" : "LOW";
 
   return res.status(200).json({
-    total,
-    riskLevel,
-    breakdown: {
-      subtotal,
-      discountRate,
-      discountedSubtotal: Number(discountedSubtotal.toFixed(2)),
-      taxRate,
-      taxAmount: Number(taxAmount.toFixed(2)),
-      shippingFee,
-      giftWrapFee
-    }
+    etaDays,
+    shippingFee,
+    insuranceFee,
+    riskLevel
   });
+});
+
+app.post("/api/complete", (req, res) => {
+  const orderId = String(req.body?.orderId ?? "").trim();
+  const riskLevel = String(req.body?.riskLevel ?? "LOW");
+
+  if (!orderId) {
+    return res.status(400).json({ error: "Missing orderId" });
+  }
+
+  if (riskLevel === "HIGH") {
+    return res.status(202).json({ status: "PENDING_REVIEW", ticketId: "REV-401" });
+  }
+
+  return res.status(200).json({ status: "COMPLETED", receiptId: "RCPT-1001" });
 });
 
 app.get("*", (_req, res) => {
