@@ -15,8 +15,7 @@ test.describe("Checkout flow", () => {
     await gotoCheckout(page);
     await page.locator("#coupon").fill("SAVE10");
 
-    await page.getByRole("button", { name: "Apply coupon" }).click();
-    await page.getByRole("button", { name: "Apply coupon" }).click();
+    await page.getByRole("button", { name: "Apply coupon" }).dblclick();
 
     await expect(page.locator(".total-value span")).toHaveText("90.00");
   });
