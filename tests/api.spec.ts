@@ -7,5 +7,9 @@ test.describe("Coupon API", () => {
     });
 
     expect(response.status()).toBe(200);
+    
+    const body = await response.json();
+    expect(body).toEqual({ valid: true, discount: 0.1 });
+
   });
 });
